@@ -1,23 +1,36 @@
 import logo from './logo.svg';
 import './App.css';
+import React, { useState } from "react";
+import Titulo from './Components/Titulo';
+import TarjetaDePerfil from './Components/TarjetaDePerfil';
+import ListaDeHabilidades from './Components/ListaDeHabilidades';
 
 function App() {
+  const usuario = {
+    nombre: 'Azucena',
+    profesion: 'Estudiante',
+    edad: '30 años'
+  }
+
+  const [mostrarLista, setMostrarLista] = useState(true);
+
+  const toggleLista = () => {
+    setMostrarLista(prev => !prev)
+  }
+
+  const habilidades = ['React', 'JavaScript', 'HTML'];
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+     <Titulo/>
+     <TarjetaDePerfil nombre = {usuario.nombre} profesion = {usuario.profesion} edad = {usuario.edad}/>
+
+     <button onClick={toggleLista}>
+      {mostrarLista ? 'Ocultar habilidades': 'Mostrar habilidades'}
+     </button>
+
+     {mostrarLista && <ListaDeHabilidades habilidades={habilidades} />}
+
     </div>
   );
 }
